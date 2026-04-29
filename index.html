@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeeshan Ramzan — Automation & Funnel Design Expert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #080808;
+  --ink2:       #111111;
+  --ink3:       #1a1a1a;
+  --ink4:       #242424;
+  --gold:       #c8973a;
+  --gold2:      #e2b96a;
+  --gold3:      #f5d898;
+  --goldFaint:  rgba(200,151,58,0.08);
+  --goldLine:   rgba(200,151,58,0.22);
+  --goldLine2:  rgba(200,151,58,0.10);
+  --muted:      #666;
+  --muted2:     #888;
+  --white:      #faf8f4;
+  --ff-head:    'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Outfit', sans-serif;
+  --ff-mono:    'JetBrains Mono', monospace;
+  --ease:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--white); font-family: var(--ff-body); overflow-x: hidden; cursor: none; }
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9998; opacity: 0.5;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* CURSOR */
+.cursor { position: fixed; top:0; left:0; width:8px; height:8px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); mix-blend-mode:difference; }
+.cursor-ring { position: fixed; top:0; left:0; width:32px; height:32px; border:1px solid rgba(200,151,58,0.5); border-radius:50%; pointer-events:none; z-index:99998; transform:translate(-50%,-50%); transition: width 0.3s var(--ease), height 0.3s var(--ease); }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:0 3.5rem; height:68px; background:rgba(8,8,8,0.8); backdrop-filter:blur(20px); border-bottom:1px solid var(--goldLine2); transition:background 0.3s; }
+nav.scrolled { background:rgba(8,8,8,0.97); }
+.nav-logo { font-family:var(--ff-head); font-size:1.3rem; font-weight:600; color:var(--gold); text-decoration:none; display:flex; align-items:center; gap:0.6rem; }
+.nav-logo span { font-family:var(--ff-mono); font-size:0.57rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted2); border-left:1px solid var(--goldLine); padding-left:0.7rem; }
+.nav-links { display:flex; gap:2.8rem; list-style:none; position:absolute; left:50%; transform:translateX(-50%); }
+.nav-links a { font-family:var(--ff-mono); font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted2); text-decoration:none; transition:color 0.2s; position:relative; }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 0.25s var(--ease); }
+.nav-links a:hover, .nav-links a.active { color:var(--gold); }
+.nav-links a:hover::after, .nav-links a.active::after { transform:scaleX(1); }
+.nav-hire { display:inline-flex; align-items:center; padding:0.52rem 1.4rem; border:1px solid var(--gold); color:var(--gold); font-family:var(--ff-mono); font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; transition:background 0.2s, color 0.2s; }
+.nav-hire:hover { background:var(--gold); color:var(--ink); }
+
+/* HERO */
+#hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 3.5rem; position:relative; overflow:hidden; }
+.hero-glow { position:absolute; width:800px; height:800px; border-radius:50%; background:radial-gradient(circle, rgba(200,151,58,0.1) 0%, transparent 70%); top:50%; left:60%; transform:translate(-50%,-50%); pointer-events:none; animation:pulse 7s ease-in-out infinite; }
+.hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(200,151,58,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(200,151,58,0.035) 1px,transparent 1px); background-size:64px 64px; mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%); }
+@keyframes pulse { 0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)} 50%{opacity:0.65;transform:translate(-50%,-50%) scale(1.1)} }
+
+.hero-eyebrow { display:flex; align-items:center; gap:1rem; font-family:var(--ff-mono); font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold); margin-bottom:1.6rem; opacity:0; animation:slideUp 0.9s 0.2s var(--ease) forwards; }
+.hero-eyebrow::before { content:''; width:36px; height:1px; background:linear-gradient(to right,transparent,var(--gold)); }
+.blink { width:5px; height:5px; background:var(--gold); border-radius:50%; animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-name { font-family:var(--ff-head); font-size:clamp(4rem,9vw,8rem); font-weight:300; line-height:0.95; opacity:0; animation:slideUp 0.9s 0.35s var(--ease) forwards; }
+.hero-name strong { display:block; font-weight:700; font-style:italic; background:linear-gradient(130deg,var(--gold) 0%,var(--gold3) 50%,var(--gold2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+.hero-rule { display:flex; align-items:center; gap:1.5rem; margin:2rem 0; opacity:0; animation:slideUp 0.9s 0.5s var(--ease) forwards; }
+.hero-rule-line { width:50px; height:1px; background:var(--goldLine); }
+.hero-role { font-family:var(--ff-mono); font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted2); }
+
+.hero-desc { max-width:480px; font-size:1.02rem; font-weight:300; color:rgba(250,248,244,0.62); line-height:1.9; opacity:0; animation:slideUp 0.9s 0.65s var(--ease) forwards; }
+
+.hero-cta { display:flex; gap:1.2rem; margin-top:2.8rem; opacity:0; animation:slideUp 0.9s 0.8s var(--ease) forwards; }
+.btn-gold { display:inline-flex; align-items:center; gap:0.5rem; padding:0.88rem 2.2rem; background:linear-gradient(130deg,var(--gold),var(--gold2)); color:var(--ink); font-family:var(--ff-mono); font-size:0.63rem; letter-spacing:0.18em; text-transform:uppercase; font-weight:600; text-decoration:none; transition:transform 0.2s, box-shadow 0.2s; box-shadow:0 4px 30px rgba(200,151,58,0.22); border:none; cursor:pointer; }
+.btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(200,151,58,0.38); }
+.btn-ghost { display:inline-flex; align-items:center; gap:0.5rem; padding:0.88rem 2.2rem; border:1px solid var(--goldLine); color:rgba(250,248,244,0.65); font-family:var(--ff-mono); font-size:0.63rem; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; transition:border-color 0.2s, color 0.2s, background 0.2s; }
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); background:var(--goldFaint); }
+
+.hero-right { position:absolute; right:3.5rem; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:1rem; opacity:0; animation:fadeIn 1.2s 1s var(--ease) forwards; }
+.stat-card { background:rgba(17,17,17,0.88); border:1px solid var(--goldLine); padding:1.2rem 1.6rem; min-width:175px; position:relative; backdrop-filter:blur(12px); }
+.stat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(to right,var(--gold),transparent); }
+.stat-num { font-family:var(--ff-head); font-size:2.3rem; font-weight:600; color:var(--gold); line-height:1; }
+.stat-lbl { font-family:var(--ff-mono); font-size:0.56rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-top:0.3rem; }
+
+.hero-scroll { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.5rem; font-family:var(--ff-mono); font-size:0.55rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); opacity:0; animation:fadeIn 1s 1.4s ease forwards; }
+.scroll-line { width:1px; height:38px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* TICKER */
+.ticker-wrap { overflow:hidden; border-top:1px solid var(--goldLine2); border-bottom:1px solid var(--goldLine2); padding:0.8rem 0; background:var(--ink2); }
+.ticker { display:flex; white-space:nowrap; animation:ticker 30s linear infinite; }
+.ticker-item { display:inline-flex; align-items:center; gap:1.8rem; padding:0 2rem; font-family:var(--ff-mono); font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); flex-shrink:0; }
+.ticker-item span { color:var(--gold); }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* SECTION COMMONS */
+.section { padding:7rem 3.5rem; }
+.label { font-family:var(--ff-mono); font-size:0.58rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:0.8rem; margin-bottom:0.9rem; }
+.label::before { content:''; width:22px; height:1px; background:var(--gold); opacity:0.6; }
+h2.sh { font-family:var(--ff-head); font-size:clamp(2.2rem,4vw,3.5rem); font-weight:600; line-height:1.1; }
+h2.sh em { font-style:italic; font-weight:300; color:var(--gold2); }
+.divider { height:1px; background:linear-gradient(to right,transparent,var(--goldLine),transparent); }
+
+/* ABOUT */
+#about { background:var(--ink2); }
+.about-grid { display:grid; grid-template-columns:0.9fr 1.1fr; gap:6rem; margin-top:4rem; align-items:start; }
+.photo-frame { position:relative; aspect-ratio:4/5; background:var(--ink3); overflow:hidden; }
+.photo-frame::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(200,151,58,0.06),transparent 60%); z-index:1; }
+.photo-frame::after { content:''; position:absolute; top:18px; left:18px; right:-18px; bottom:-18px; border:1px solid var(--goldLine); z-index:0; }
+.photo-ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; position:relative; z-index:2; }
+.photo-ph svg { opacity:0.18; width:80px; height:80px; }
+.photo-ph p { font-family:var(--ff-mono); font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); }
+.photo-badge { position:absolute; bottom:-18px; right:-18px; background:var(--ink); border:1px solid var(--goldLine); padding:1rem 1.4rem; z-index:3; }
+.badge-n { font-family:var(--ff-head); font-size:1.8rem; font-weight:700; color:var(--gold); line-height:1; }
+.badge-t { font-family:var(--ff-mono); font-size:0.52rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-top:0.2rem; }
+.about-text p { font-size:0.93rem; font-weight:300; color:rgba(250,248,244,0.62); line-height:1.9; margin-bottom:1.1rem; }
+.skills { display:grid; grid-template-columns:1fr 1fr; margin-top:2.5rem; border:1px solid var(--goldLine2); }
+.sk { display:flex; align-items:center; gap:0.7rem; padding:0.8rem 1rem; border-right:1px solid var(--goldLine2); border-bottom:1px solid var(--goldLine2); font-size:0.8rem; color:rgba(250,248,244,0.7); transition:background 0.2s, color 0.2s; }
+.sk:nth-child(even) { border-right:none; }
+.sk:hover { background:var(--goldFaint); color:var(--white); }
+.sk::before { content:''; width:5px; height:5px; background:var(--gold); flex-shrink:0; clip-path:polygon(50% 0%,100% 100%,0% 100%); }
+
+/* SERVICES */
+#services { background:var(--ink); }
+.svc-intro { display:grid; grid-template-columns:1fr 1fr; gap:4rem; margin-bottom:4rem; align-items:end; }
+.svc-intro p { font-size:0.93rem; font-weight:300; color:rgba(250,248,244,0.58); line-height:1.9; }
+.svc-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--goldLine2); }
+.svc { padding:2.5rem 2rem; border-right:1px solid var(--goldLine2); border-bottom:1px solid var(--goldLine2); position:relative; overflow:hidden; transition:background 0.3s; }
+.svc:nth-child(3n) { border-right:none; }
+.svc:nth-last-child(-n+3) { border-bottom:none; }
+.svc::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(to right,var(--gold),var(--gold2)); transform:scaleX(0); transform-origin:left; transition:transform 0.35s var(--ease); }
+.svc:hover { background:var(--goldFaint); }
+.svc:hover::before { transform:scaleX(1); }
+.svc-icon { width:40px; height:40px; border:1px solid var(--goldLine); display:flex; align-items:center; justify-content:center; margin-bottom:1.4rem; font-size:1rem; transition:background 0.3s; }
+.svc:hover .svc-icon { background:var(--goldFaint); }
+.svc-n { position:absolute; top:1.4rem; right:1.5rem; font-family:var(--ff-head); font-size:3.2rem; font-weight:700; color:rgba(200,151,58,0.07); line-height:1; user-select:none; }
+.svc h3 { font-family:var(--ff-head); font-size:1.22rem; font-weight:600; margin-bottom:0.65rem; }
+.svc p { font-size:0.82rem; font-weight:300; color:rgba(250,248,244,0.54); line-height:1.75; }
+
+/* PORTFOLIO */
+#portfolio { background:var(--ink2); }
+.port-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; }
+.port-head p { font-size:0.85rem; color:var(--muted); max-width:250px; text-align:right; line-height:1.75; font-weight:300; }
+.port-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; }
+.pi { position:relative; overflow:hidden; background:var(--ink3); cursor:pointer; }
+.pi:nth-child(1) { grid-column:span 7; min-height:460px; }
+.pi:nth-child(2) { grid-column:span 5; min-height:460px; }
+.pi:nth-child(3) { grid-column:span 5; min-height:360px; }
+.pi:nth-child(4) { grid-column:span 4; min-height:360px; }
+.pi:nth-child(5) { grid-column:span 3; min-height:360px; }
+.pi:nth-child(6) { grid-column:span 12; min-height:260px; }
+.pi img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform 0.6s var(--ease), filter 0.4s; filter:grayscale(12%) brightness(0.88); }
+.pi:hover img { transform:scale(1.04); filter:grayscale(0%) brightness(1); }
+.po { position:absolute; inset:0; background:linear-gradient(to top,rgba(8,8,8,0.95) 0%,rgba(8,8,8,0.25) 45%,transparent 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:1.8rem; opacity:0; transition:opacity 0.3s; }
+.pi:hover .po { opacity:1; }
+.po h4 { font-family:var(--ff-head); font-size:1.05rem; font-weight:600; margin-bottom:0.3rem; }
+.po span { font-family:var(--ff-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); }
+.ptag { position:absolute; top:1rem; left:1rem; background:var(--gold); color:var(--ink); font-family:var(--ff-mono); font-size:0.52rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; padding:0.25rem 0.6rem; }
+
+/* PROCESS */
+#process { background:var(--ink); }
+.proc-grid { display:grid; grid-template-columns:repeat(4,1fr); margin-top:4rem; border:1px solid var(--goldLine2); }
+.proc { padding:2.5rem 1.8rem; border-right:1px solid var(--goldLine2); position:relative; transition:background 0.3s; }
+.proc:last-child { border-right:none; }
+.proc:hover { background:var(--goldFaint); }
+.proc-arrow { position:absolute; top:2.5rem; right:-12px; width:24px; height:24px; background:var(--ink); border:1px solid var(--goldLine); display:flex; align-items:center; justify-content:center; z-index:1; font-size:0.7rem; color:var(--gold); }
+.proc:last-child .proc-arrow { display:none; }
+.proc-n { font-family:var(--ff-head); font-size:0.72rem; font-weight:700; letter-spacing:0.12em; color:var(--gold); margin-bottom:1.2rem; font-style:italic; }
+.proc h3 { font-family:var(--ff-head); font-size:1.2rem; font-weight:600; margin-bottom:0.7rem; }
+.proc p { font-size:0.8rem; font-weight:300; color:rgba(250,248,244,0.54); line-height:1.75; }
+
+/* EXPERIENCE */
+#experience { background:var(--ink2); }
+.exp-item { display:grid; grid-template-columns:190px 1fr; gap:3rem; padding:3rem 0; border-bottom:1px solid var(--goldLine2); }
+.exp-item:first-of-type { border-top:1px solid var(--goldLine2); }
+.exp-per { font-family:var(--ff-mono); font-size:0.58rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem; }
+.exp-co { font-size:0.8rem; font-weight:400; color:rgba(250,248,244,0.45); }
+.exp-content h3 { font-family:var(--ff-head); font-size:1.4rem; font-weight:600; margin-bottom:1.2rem; }
+.exp-ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:0.6rem 2rem; }
+.exp-ul li { font-size:0.82rem; font-weight:300; color:rgba(250,248,244,0.58); line-height:1.65; padding-left:1.1rem; position:relative; }
+.exp-ul li::before { content:'▸'; position:absolute; left:0; color:var(--gold); font-size:0.7rem; }
+
+/* EDUCATION */
+#education { background:var(--ink); }
+.edu-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:4rem; border:1px solid var(--goldLine2); }
+.edu { background:var(--ink); padding:2.8rem 2.5rem; border-right:1px solid var(--goldLine2); position:relative; overflow:hidden; transition:background 0.3s; }
+.edu:last-child { border-right:none; }
+.edu:hover { background:var(--goldFaint); }
+.edu::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1px; background:linear-gradient(to right,transparent,var(--gold),transparent); transform:scaleX(0); transition:transform 0.4s var(--ease); }
+.edu:hover::after { transform:scaleX(1); }
+.edu-inst { font-family:var(--ff-mono); font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:0.8rem; }
+.edu h3 { font-family:var(--ff-head); font-size:1.3rem; font-weight:600; margin-bottom:0.6rem; }
+.edu p { font-size:0.82rem; font-weight:300; color:rgba(250,248,244,0.54); line-height:1.7; }
+.edu-grade { display:inline-block; margin-top:1rem; background:var(--goldFaint); border:1px solid var(--goldLine); padding:0.22rem 0.7rem; font-family:var(--ff-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold2); }
+
+/* CONTACT */
+#contact { background:var(--ink2); }
+.contact-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:5rem; margin-top:4rem; }
+.contact-left > p { font-size:0.93rem; font-weight:300; color:rgba(250,248,244,0.6); line-height:1.9; margin-bottom:2.5rem; }
+.c-links { display:flex; flex-direction:column; gap:0.8rem; }
+.c-link { display:flex; align-items:center; gap:1rem; padding:1rem 1.3rem; border:1px solid var(--goldLine2); text-decoration:none; transition:border-color 0.25s, background 0.25s; }
+.c-link:hover { border-color:var(--gold); background:var(--goldFaint); }
+.c-icon { width:36px; height:36px; flex-shrink:0; border:1px solid var(--goldLine); display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-family:var(--ff-mono); font-weight:700; color:var(--gold); transition:background 0.25s; }
+.c-link:hover .c-icon { background:var(--goldFaint); }
+.c-info { display:flex; flex-direction:column; flex:1; }
+.c-lbl { font-family:var(--ff-mono); font-size:0.56rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-bottom:0.15rem; }
+.c-val { font-size:0.86rem; color:var(--white); }
+.c-arr { color:var(--gold); font-size:0.8rem; opacity:0; transform:translateX(-6px); transition:opacity 0.2s, transform 0.2s; }
+.c-link:hover .c-arr { opacity:1; transform:translateX(0); }
+
+/* FORM */
+.cform { display:flex; flex-direction:column; gap:1rem; }
+.flabel { font-family:var(--ff-mono); font-size:0.56rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:0.4rem; }
+.frow { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.ff { display:flex; flex-direction:column; }
+.ff input, .ff textarea { background:rgba(255,255,255,0.03); border:1px solid var(--goldLine2); color:var(--white); padding:0.82rem 1rem; font-family:var(--ff-body); font-size:0.88rem; outline:none; transition:border-color 0.2s, background 0.2s; resize:vertical; }
+.ff input:focus, .ff textarea:focus { border-color:var(--gold); background:var(--goldFaint); }
+.ff input::placeholder, .ff textarea::placeholder { color:rgba(255,255,255,0.2); }
+.ff textarea { min-height:128px; }
+.fnote { font-family:var(--ff-mono); font-size:0.56rem; letter-spacing:0.1em; color:var(--muted); margin-top:0.3rem; }
+
+/* FOOTER */
+footer { background:var(--ink); border-top:1px solid var(--goldLine2); padding:3rem 3.5rem; }
+.ft { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:2rem; padding-bottom:2rem; border-bottom:1px solid var(--goldLine2); margin-bottom:2rem; }
+.fb-name { font-family:var(--ff-head); font-size:1.4rem; font-weight:600; color:var(--gold); margin-bottom:0.25rem; }
+.fb-tag { font-family:var(--ff-mono); font-size:0.56rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); }
+.fnav { display:flex; gap:2.5rem; list-style:none; justify-content:center; }
+.fnav a { font-family:var(--ff-mono); font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+.fnav a:hover { color:var(--gold); }
+.fsocials { display:flex; gap:0.8rem; justify-content:flex-end; }
+.soc { width:40px; height:40px; border:1px solid var(--goldLine2); display:flex; align-items:center; justify-content:center; text-decoration:none; color:var(--muted2); transition:border-color 0.2s, color 0.2s, background 0.2s; }
+.soc:hover { border-color:var(--gold); color:var(--gold); background:var(--goldFaint); }
+.fb { display:flex; justify-content:space-between; align-items:center; }
+.fc, .fbuilt { font-family:var(--ff-mono); font-size:0.56rem; letter-spacing:0.1em; color:var(--muted); }
+.fbuilt span { color:var(--gold); }
+
+/* ANIMATIONS */
+@keyframes slideUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.reveal { opacity:0; transform:translateY(30px); transition:opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1 { transition-delay:0.1s; }
+.d2 { transition-delay:0.2s; }
+.d3 { transition-delay:0.3s; }
+
+/* MOBILE */
+@media(max-width:960px){
+  nav{padding:0 1.5rem;}
+  .nav-links{display:none;}
+  #hero{padding:0 1.5rem;}
+  .hero-name{font-size:clamp(3rem,14vw,5rem);}
+  .hero-right{display:none;}
+  .section{padding:4rem 1.5rem;}
+  .about-grid{grid-template-columns:1fr; gap:2.5rem;}
+  .photo-frame{display:none;}
+  .svc-intro{grid-template-columns:1fr;}
+  .svc-grid{grid-template-columns:1fr;}
+  .svc{border-right:none;}
+  .pi:nth-child(n){grid-column:span 12;}
+  .po{opacity:1;}
+  .proc-grid{grid-template-columns:1fr 1fr;}
+  .exp-item{grid-template-columns:1fr; gap:0.5rem;}
+  .exp-ul{grid-template-columns:1fr;}
+  .edu-grid{grid-template-columns:1fr;}
+  .edu{border-right:none; border-bottom:1px solid var(--goldLine2);}
+  .contact-grid{grid-template-columns:1fr; gap:3rem;}
+  .frow{grid-template-columns:1fr;}
+  footer{padding:2rem 1.5rem;}
+  .ft{grid-template-columns:1fr; gap:1.5rem;}
+  .fsocials{justify-content:flex-start;}
+  .fb{flex-direction:column; gap:0.5rem;}
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">ZR <span>GHL & Automation Expert</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/zeeshan-ramzan155258/" target="_blank" rel="noopener" class="nav-hire">Hire Me ↗</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-eyebrow"><div class="blink"></div> Available for New Projects</div>
+  <h1 class="hero-name">Zeeshan<strong>Ramzan</strong></h1>
+  <div class="hero-rule">
+    <div class="hero-rule-line"></div>
+    <span class="hero-role">GHL Expert · Marketing Automation · Sales Funnel Design · CRM Architect</span>
+  </div>
+  <p class="hero-desc">I engineer intelligent marketing systems that generate leads on autopilot — high-converting GHL funnels, seamless CRM automation, and email campaigns that land in inboxes and drive revenue.</p>
+  <div class="hero-cta">
+    <a href="#portfolio" class="btn-gold">View My Work →</a>
+    <a href="#contact" class="btn-ghost">Let's Talk</a>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-card"><div class="stat-num">2+</div><div class="stat-lbl">Years in GHL & CRM</div></div>
+    <div class="stat-card"><div class="stat-num">100%</div><div class="stat-lbl">Conversion Rate Lift</div></div>
+    <div class="stat-card"><div class="stat-num">∞</div><div class="stat-lbl">Funnels Delivered</div></div>
+  </div>
+
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item"><span>GHL</span> GoHighLevel Expert</div>
+    <div class="ticker-item"><span>★</span> Sales Funnel Design</div>
+    <div class="ticker-item"><span>GHL</span> Workflow Automation</div>
+    <div class="ticker-item"><span>★</span> CRM Architecture</div>
+    <div class="ticker-item"><span>GHL</span> Email Marketing</div>
+    <div class="ticker-item"><span>★</span> Lead Generation</div>
+    <div class="ticker-item"><span>GHL</span> Marketing Automation</div>
+    <div class="ticker-item"><span>★</span> Campaign Optimization</div>
+    <div class="ticker-item"><span>GHL</span> GoHighLevel Expert</div>
+    <div class="ticker-item"><span>★</span> Sales Funnel Design</div>
+    <div class="ticker-item"><span>GHL</span> Workflow Automation</div>
+    <div class="ticker-item"><span>★</span> CRM Architecture</div>
+    <div class="ticker-item"><span>GHL</span> Email Marketing</div>
+    <div class="ticker-item"><span>★</span> Lead Generation</div>
+    <div class="ticker-item"><span>GHL</span> Marketing Automation</div>
+    <div class="ticker-item"><span>★</span> Campaign Optimization</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="reveal"><div class="label">About Me</div><h2 class="sh">The Architect Behind<br>Your <em>Growth System</em></h2></div>
+  <div class="about-grid">
+    <div class="reveal d1">
+      <div class="photo-frame">
+        <div class="photo-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <p>Zeeshan Ramzan</p>
+        </div>
+      </div>
+      <div class="photo-badge"><div class="badge-n">GHL</div><div class="badge-t">Certified Expert</div></div>
+    </div>
+    <div class="about-text reveal d2">
+      <div class="label">Who I Am</div>
+      <h2 class="sh" style="font-size:2rem;margin-bottom:1.4rem;">Results-Driven.<br><em>System-Obsessed.</em></h2>
+      <p>I'm Zeeshan Ramzan — a GHL Expert and Marketing Automation Specialist currently at GrayDots LLC. With 2+ years of hands-on experience, I've built and managed entire marketing ecosystems for US-based clients, turning complex customer journeys into streamlined, automated revenue machines.</p>
+      <p>My specialty sits at the intersection of design and automation. I don't just build funnels that look great — I engineer them to convert, retain, and scale. Whether it's a multi-step GHL workflow, a high-ticket funnel for a jewelry brand, or a cold email system with 90%+ deliverability, I bring both technical depth and creative vision to make it happen.</p>
+      <p>BBA Honours in Marketing · University of Lahore · Based in Narowal, Pakistan · Available globally for remote projects.</p>
+      <div class="skills">
+        <div class="sk">Go High Level (GHL)</div><div class="sk">Sales Funnel Design</div>
+        <div class="sk">CRM Architecture</div><div class="sk">Workflow Automation</div>
+        <div class="sk">Email Marketing</div><div class="sk">Smartleads & Instantly</div>
+        <div class="sk">Landing Page Design</div><div class="sk">Lead Generation</div>
+        <div class="sk">Digital Advertising</div><div class="sk">Campaign Analytics</div>
+        <div class="sk">Google Sheets / Excel</div><div class="sk">Performance Dashboards</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="svc-intro reveal">
+    <div><div class="label">What I Do</div><h2 class="sh">Specialized Services<br>Built for <em>Scale</em></h2></div>
+    <p>Every service is designed to generate measurable ROI. No fluff — just systems that work, campaigns that convert, and automations that save you time while making you money.</p>
+  </div>
+  <div class="svc-grid reveal">
+    <div class="svc"><div class="svc-n">01</div><div class="svc-icon">⚙️</div><h3>GHL Funnel Building</h3><p>End-to-end funnel architecture inside GoHighLevel — lead capture, order forms, upsells, downsells, and thank-you pages engineered to maximize every visitor's lifetime value.</p></div>
+    <div class="svc"><div class="svc-n">02</div><div class="svc-icon">🤖</div><h3>CRM & Automation</h3><p>Full CRM setup, pipeline design, and intelligent workflow automation that nurtures leads 24/7, books appointments automatically, and eliminates manual follow-up forever.</p></div>
+    <div class="svc"><div class="svc-n">03</div><div class="svc-icon">📧</div><h3>Email Marketing</h3><p>Cold email systems and broadcast campaigns via Smartleads and Instantly — from domain warm-up to A/B-tested copy — built for inbox delivery and high reply rates.</p></div>
+    <div class="svc"><div class="svc-n">04</div><div class="svc-icon">🎨</div><h3>Landing Page Design</h3><p>Conversion-focused landing pages with persuasive copy, mobile-first design, and psychology-driven layouts that turn traffic into leads and leads into buyers.</p></div>
+    <div class="svc"><div class="svc-n">05</div><div class="svc-icon">📊</div><h3>Campaign Management</h3><p>Full-cycle digital campaign execution — from strategy and creative to targeting, optimization, and reporting. Every dollar tracked, every metric improved continuously.</p></div>
+    <div class="svc"><div class="svc-n">06</div><div class="svc-icon">📈</div><h3>Dashboards & Reporting</h3><p>Custom GHL and Google Sheets dashboards surfacing the KPIs that matter. Clear, actionable data so you always know what's working and what to scale next.</p></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section">
+  <div class="port-head reveal">
+    <div><div class="label">Portfolio</div><h2 class="sh">Recent<br><em>Client Work</em></h2></div>
+    <p>High-converting funnels and GHL builds for jewelry and service brands across the US market.</p>
+  </div>
+  <div class="port-grid reveal">
+    <div class="pi"><img src="Landing_Page.jpg" alt="Amy Delson Full Funnel" loading="lazy"><div class="po"><h4>Amy Delson Jewelry — Full Sales Funnel</h4><span>GHL Build · Landing Page · Conversion Funnel</span></div><div class="ptag">Featured</div></div>
+    <div class="pi"><img src="Mobile.png" alt="Amy Delson Mobile" loading="lazy"><div class="po"><h4>Amy Delson — Mobile Optimized</h4><span>Responsive Design · Mobile Funnel</span></div><div class="ptag">Mobile</div></div>
+    <div class="pi"><img src="Landing_Page__1_.jpg" alt="Brax Jewelers Event" loading="lazy"><div class="po"><h4>Brax Jewelers — 20th Anniversary Trunk Show</h4><span>Event Funnel · Lead Capture · VIP Booking</span></div><div class="ptag">Event</div></div>
+    <div class="pi"><img src="Upsell_Page.jpg" alt="Amy Delson Upsell" loading="lazy"><div class="po"><h4>Amy Delson — Diamond Upsell Page</h4><span>Upsell Flow · Order Bump</span></div><div class="ptag">Upsell</div></div>
+    <div class="pi"><img src="Landing_Page__2_.jpg" alt="Brax RSVP" loading="lazy"><div class="po"><h4>Brax Jewelers — RSVP Confirmation</h4><span>Thank You Page · Post Opt-In</span></div></div>
+    <div class="pi"><img src="Confers_-_Jewelry_Repair_Mobile.png" alt="Confers Repair" loading="lazy"><div class="po"><h4>Confer's Jewelers — Repair Service Page</h4><span>GHL Service Page · Lead Form · Mobile</span></div><div class="ptag">GHL Page</div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section id="process" class="section">
+  <div class="reveal"><div class="label">How I Work</div><h2 class="sh">My Process —<br><em>Simple & Effective</em></h2></div>
+  <div class="proc-grid reveal">
+    <div class="proc"><div class="proc-arrow">→</div><div class="proc-n">Step 01</div><h3>Discovery</h3><p>Deep-dive into your business goals, audience, current funnel gaps, and what success looks like — before a single pixel is touched.</p></div>
+    <div class="proc"><div class="proc-arrow">→</div><div class="proc-n">Step 02</div><h3>Architecture</h3><p>Map the complete customer journey — every touchpoint, automation trigger, and conversion moment — with a clear system blueprint.</p></div>
+    <div class="proc"><div class="proc-arrow">→</div><div class="proc-n">Step 03</div><h3>Build & Automate</h3><p>Execute the full build inside GHL — funnels, automations, CRM pipelines, email sequences — tested and optimized before launch.</p></div>
+    <div class="proc"><div class="proc-n">Step 04</div><h3>Launch & Scale</h3><p>Go live, monitor performance, iterate on data, and scale what works. Ongoing support and reporting to keep results compounding.</p></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="reveal"><div class="label">Experience</div><h2 class="sh">Where I've<br><em>Created Impact</em></h2></div>
+  <div style="margin-top:4rem;">
+    <div class="exp-item reveal">
+      <div><div class="exp-per">2022 — Present</div><div class="exp-co">GrayDots LLC · Narowal, PK</div></div>
+      <div class="exp-content"><h3>Digital Marketing Specialist / GHL Expert</h3>
+        <ul class="exp-ul">
+          <li>Managed end-to-end CRM systems using GHL for multiple US-based clients</li>
+          <li>Developed automated workflows that improved conversion rates by up to 100%</li>
+          <li>Designed and optimized sales funnels tailored to each client's unique offer</li>
+          <li>Executed email marketing campaigns using Smartleads and Instantly</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div><div class="exp-per">2022 — Present</div><div class="exp-co">GrayDots LLC · Narowal, PK</div></div>
+      <div class="exp-content"><h3>Marketing Automation Specialist</h3>
+        <ul class="exp-ul">
+          <li>Spearheaded CRM management and automation projects improving workflow efficiency</li>
+          <li>Collaborated with cross-functional teams on multi-channel digital campaigns</li>
+          <li>Built custom dashboards and reports for actionable campaign insights</li>
+          <li>Drove measurable client engagement growth across all managed accounts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <div class="reveal"><div class="label">Education</div><h2 class="sh">Academic<br><em>Foundation</em></h2></div>
+  <div class="edu-grid reveal">
+    <div class="edu"><div class="edu-inst">University of Lahore</div><h3>BBA Honours — Marketing</h3><p>Comprehensive marketing curriculum spanning digital strategy, consumer behavior, brand management, and business analytics.</p><div class="edu-grade">Grade A</div></div>
+    <div class="edu"><div class="edu-inst">Govt Islamia College Narowal</div><h3>FSC — Pre-Engineering</h3><p>Strong analytical and problem-solving foundation built across core engineering disciplines, achieving distinction-level marks throughout.</p><div class="edu-grade">90%+ Marks</div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="reveal"><div class="label">Get In Touch</div><h2 class="sh">Ready to Build<br><em>Something Powerful?</em></h2></div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p>Whether you need a full GHL funnel system, CRM automation, email marketing, or a complete marketing overhaul — I'm ready to deliver results. Reach out directly on any platform below.</p>
+      <div class="label" style="margin-bottom:1rem;">Direct Contact</div>
+      <div class="c-links">
+        <a href="https://www.linkedin.com/in/zeeshan-ramzan155258/" target="_blank" rel="noopener" class="c-link">
+          <div class="c-icon">in</div>
+          <div class="c-info"><span class="c-lbl">LinkedIn</span><span class="c-val">linkedin.com/in/zeeshan-ramzan155258</span></div>
+          <span class="c-arr">↗</span>
+        </a>
+        <a href="https://www.facebook.com/zeeshan.ramzan.631027" target="_blank" rel="noopener" class="c-link">
+          <div class="c-icon">f</div>
+          <div class="c-info"><span class="c-lbl">Facebook</span><span class="c-val">facebook.com/zeeshan.ramzan.631027</span></div>
+          <span class="c-arr">↗</span>
+        </a>
+        <a href="https://wa.me/923013920790" target="_blank" rel="noopener" class="c-link">
+          <div class="c-icon">WA</div>
+          <div class="c-info"><span class="c-lbl">WhatsApp</span><span class="c-val">+92 301 3920790 — Chat Instantly</span></div>
+          <span class="c-arr">↗</span>
+        </a>
+        <a href="mailto:zeeshanramzan155258@gmail.com" class="c-link">
+          <div class="c-icon">@</div>
+          <div class="c-info"><span class="c-lbl">Email</span><span class="c-val">zeeshanramzan155258@gmail.com</span></div>
+          <span class="c-arr">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ⚠️ FORMSPREE: Replace YOUR_FORM_ID below after signing up at formspree.io -->
+    <div class="reveal d2">
+      <div class="label" style="margin-bottom:1.4rem;">Send a Message</div>
+      <form class="cform" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="frow">
+          <div class="ff"><label class="flabel">First Name</label><input type="text" name="first_name" placeholder="John" required></div>
+          <div class="ff"><label class="flabel">Last Name</label><input type="text" name="last_name" placeholder="Doe" required></div>
+        </div>
+        <div class="ff"><label class="flabel">Email Address</label><input type="email" name="email" placeholder="john@example.com" required></div>
+        <div class="ff"><label class="flabel">Subject</label><input type="text" name="subject" placeholder="GHL Funnel / CRM Setup / Automation Project"></div>
+        <div class="ff"><label class="flabel">Message</label><textarea name="message" placeholder="Tell me about your project, goals, and timeline..." required></textarea></div>
+        <button type="submit" class="btn-gold" style="width:100%;justify-content:center;">Send Message →</button>
+        <p class="fnote">✓ Submissions go directly to your Gmail inbox via Formspree.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="fb-name">Zeeshan Ramzan</div>
+      <div class="fb-tag">GHL Expert · Automation & Funnel Design Specialist · Narowal, Pakistan</div>
+    </div>
+    <ul class="fnav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="fsocials">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/zeeshan-ramzan155258/" target="_blank" rel="noopener" class="soc" title="LinkedIn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/zeeshan.ramzan.631027" target="_blank" rel="noopener" class="soc" title="Facebook">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <!-- WhatsApp -->
+      <a href="https://wa.me/923013920790" target="_blank" rel="noopener" class="soc" title="WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      </a>
+      <!-- Email -->
+      <a href="mailto:zeeshanramzan155258@gmail.com" class="soc" title="Email">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="fb">
+    <span class="fc">© 2025 Zeeshan Ramzan. All rights reserved.</span>
+    <span class="fbuilt">Built with <span>precision</span> · Narowal, Pakistan</span>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cur = document.getElementById('cursor');
+const rin = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  rin.style.left=rx+'px'; rin.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+
+/* NAV */
+const navbar=document.getElementById('nav');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>40));
+
+/* REVEAL */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ACTIVE NAV */
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  });
+},{threshold:0.4}).observe;
+secs.forEach(s=>new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+s.id));});
+},{threshold:0.4}).observe(s));
+</script>
+</body>
+</html>
